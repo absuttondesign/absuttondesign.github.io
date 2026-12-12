@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Links: Google search, plain again</title>
+<meta name="description" content="Just Links is a free Chrome extension that makes Google search plain again: just the links, with no AI Overview, no sponsored results and no boxes on boxes.">
+<meta property="og:title" content="Just Links: Google search, plain again">
+<meta property="og:description" content="A free Chrome extension. Same search. Just the links.">
+<meta property="og:image" content="https://absuttondesign.github.io/assets/just-links.png">
+<link rel="icon" type="image/png" href="media/icon-128.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tools-site shell (Manrope, white, ABSD logo + nav) with Just Links' Mondrian accents. */
+  :root { --ink:#111; --muted:#555; --paper:#fff; --line:#e4e4e4; --red:#d62828; --yellow:#f7ce2e; --blue:#1e4c9c; --soft:#faf8f2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f2f2f2; --muted:#b0b0b0; --paper:#141414; --line:#333; --blue:#8fb0ea; --soft:#1c1c1c; }
+    .logo img { filter: invert(1); }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 18px/1.6 Manrope,-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  .mondrian { display:grid; grid-template-columns: 3fr 14px 1fr 14px 1.4fr; height:16px; background:var(--ink); }
+  .mondrian i { display:block; } .mondrian i:nth-child(1){background:var(--red)} .mondrian i:nth-child(3){background:var(--yellow)} .mondrian i:nth-child(5){background:#1e4c9c}
+  header { max-width:1200px; margin:0 auto; padding:28px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .logo img { height:50px; width:auto; display:block; }
+  nav { display:flex; gap:32px; flex-wrap:wrap; }
+  nav a { color:var(--ink); text-decoration:none; } nav a:hover { text-decoration:underline; text-underline-offset:6px; }
+  main { max-width:1100px; margin:0 auto; padding:40px 32px 72px; }
+  .hero { display:grid; grid-template-columns: 1fr 1.25fr; gap:56px; align-items:center; }
+  .hero-icon { width:72px; height:72px; display:block; margin-bottom:18px; }
+  h1 { margin:0; white-space:nowrap; font:700 clamp(48px,6vw,80px)/1 Futura,"Century Gothic",Manrope,system-ui,sans-serif; letter-spacing:-1px; color:var(--blue); text-decoration:underline; text-decoration-thickness:6px; text-underline-offset:12px; }
+  .lede { font-size:22px; margin:28px 0 28px; max-width:520px; }
+  .status { display:inline-block; font-weight:700; font-size:17px; padding:14px 22px; border:3px solid var(--ink); background:var(--yellow); color:#111; }
+  .status-note { color:var(--muted); font-size:15px; margin:12px 0 0; }
+  video, .shots img { width:100%; display:block; border:3px solid var(--ink); background:#fff; }
+  h2 { font:700 34px/1.15 Futura,"Century Gothic",Manrope,system-ui,sans-serif; margin:88px 0 24px; }
+  .steps { list-style:none; padding:0; margin:0; display:grid; grid-template-columns: repeat(4, 1fr); gap:0; border:3px solid var(--ink); }
+  .steps li { padding:22px 22px 26px; border-right:3px solid var(--ink); background:var(--soft); }
+  .steps li:last-child { border-right:0; }
+  .steps b { display:block; font-size:19px; margin-bottom:6px; }
+  .steps li:nth-child(1) { box-shadow: inset 0 10px 0 var(--red); } .steps li:nth-child(2) { box-shadow: inset 0 10px 0 var(--yellow); }
+  .steps li:nth-child(3) { box-shadow: inset 0 10px 0 #1e4c9c; } .steps li:nth-child(4) { box-shadow: inset 0 10px 0 var(--ink); }
+  .shots { display:grid; grid-template-columns: 1fr 1fr; gap:28px; }
+  .shots figure { margin:0; } .shots figcaption { color:var(--muted); font-size:16px; margin-top:8px; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap:48px; }
+  .two p { margin:0 0 14px; }
+  a { color:var(--blue); }
+  .small { color:var(--muted); font-size:16px; }
+  footer { max-width:1100px; margin:0 auto; padding:24px 32px 48px; border-top:1px solid var(--line); font-size:16px; color:var(--muted); }
+  footer a { color:inherit; }
+  @media (max-width: 860px) {
+    header { padding:20px; } nav { gap:18px; font-size:16px; } main, footer { padding-left:20px; padding-right:20px; }
+    .hero, .two, .shots { grid-template-columns:1fr; gap:28px; }
+    .steps { grid-template-columns:1fr 1fr; } .steps li:nth-child(2) { border-right:0; } .steps li:nth-child(-n+2) { border-bottom:3px solid var(--ink); }
+    h2 { margin-top:64px; }
+  }
+  @media (max-width: 480px) { .steps { grid-template-columns:1fr; } .steps li { border-right:0; border-bottom:3px solid var(--ink); } .steps li:last-child { border-bottom:0; } }
+</style>
+</head>
+<body>
+<div class="mondrian" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
+<header>
+  <a class="logo" href="https://absutton.com"><img src="../assets/absd-logo.png" alt="AB Sutton Design"></a>
+  <nav>
+    <a href="https://thecarrierfile.substack.com">The Carrierfile</a>
+    <a href="https://absutton.com">AB Sutton Design</a>
+    <a href="../">Tools</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <img class="hero-icon" src="media/icon-128.png" alt="">
+      <h1>Just Links</h1>
+      <p class="lede">Google search, plain again. A free Chrome extension that gives you the links: no AI Overview, no sponsored results, no boxes on boxes.</p>
+      <span class="status" id="get">Coming soon to the Chrome Web Store</span>
+      <p class="status-note">Free. No account. Works on google.com.</p>
+    </div>
+    <video src="media/running-shoes.mp4" poster="media/running-shoes-poster.jpg" autoplay muted loop playsinline aria-label="Side by side: a regular Google search for running shoes, full of sponsored results and an AI Overview, next to the same search with Just Links, showing plain links."></video>
+  </section>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>The Web view</b>Your search opens in Google's own "Web" view: the plain list of links Google still offers, behind a tab.</li>
+    <li><b>No sponsored results</b>Ads at the top, bottom and side are hidden.</li>
+    <li><b>No AI Overview</b>If one shows up anyway, it's hidden.</li>
+    <li><b>No boxes on boxes</b>People also ask, Things to know and Related searches are hidden too.</li>
+  </ol>
+  <p class="small">Each one is a switch in the popup. Want Google's full page for one search? Click its <b>All</b> tab; your next search is plain again. Images, News, Videos and Maps are never touched.</p>
+
+  <h2>Same search, side by side</h2>
+  <div class="shots">
+    <figure><img src="media/2-ai-overview.jpg" alt="Why is google search broken: on the left an AI Overview before any link; on the right, Just Links shows plain links." loading="lazy"><figcaption>An AI Overview before any link, or the links.</figcaption></figure>
+    <figure><img src="media/3-boxes-and-maps.jpg" alt="Best coffee near me: on the left filters, a map and places; on the right, plain links." loading="lazy"><figcaption>Filters, maps and places, or the links. (Want the map? Use Google's Maps tab.)</figcaption></figure>
+    <figure><img src="media/4-your-site-on-top.jpg" alt="Carrierfile ai: on the left an AI summary above carrierfile.ai; on the right, carrierfile.ai is the first link." loading="lazy"><figcaption>Search your own site: it was first all along.</figcaption></figure>
+    <figure><img src="media/5-popup.jpg" alt="The Just Links popup with four switches: Plain links view, Hide sponsored results, Hide AI Overview, Hide extra boxes." loading="lazy"><figcaption>Four switches. That's the whole thing.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>Just Links runs only on Google search result pages. It keeps your four switches in Chrome's own settings storage and nothing else.</p>
+      <p>It collects no data, sends nothing anywhere, and has no account, no tracking and no server. All of its code is in the extension.</p>
+    </section>
+    <section id="support">
+      <h2>Support</h2>
+      <p>Google changes its page now and then. If something slips through, or a box you'd like hidden isn't, tell me through <a href="https://absutton.com">absutton.com</a>.</p>
+      <p class="small">Works on google.com. Country sites (google.co.uk and others) are not covered yet. Made by AB Sutton Design; not made by or affiliated with Google.</p>
+    </section>
+  </div>
+</main>
+<footer>Made by <a href="https://absutton.com">AB Sutton Design</a> · <a href="../">More tools</a> · <a href="https://thecarrierfile.substack.com">The Carrierfile</a> on Substack</footer>
+</body>
+</html>

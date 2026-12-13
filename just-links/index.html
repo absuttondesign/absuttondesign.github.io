@@ -31,6 +31,14 @@
   h1 { margin:0; white-space:nowrap; font:700 clamp(48px,6vw,80px)/1 Futura,"Century Gothic",Manrope,system-ui,sans-serif; letter-spacing:-1px; color:var(--blue); text-decoration:underline; text-decoration-thickness:6px; text-underline-offset:12px; }
   .lede { font-size:22px; margin:28px 0 28px; max-width:520px; }
   .status { display:inline-block; font-weight:700; font-size:17px; padding:14px 22px; border:3px solid var(--ink); background:var(--yellow); color:#111; }
+  .cta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:26px; }
+  .cws { display:inline-flex; align-items:center; gap:14px; background:var(--paper); color:var(--ink); border:3px solid var(--ink); padding:10px 22px 10px 12px; text-decoration:none; box-shadow:6px 6px 0 var(--ink); }
+  .cws:hover { box-shadow:6px 6px 0 var(--red); }
+  .cws img { width:48px; height:48px; }
+  .cws small { display:block; font-size:14px; color:var(--muted); }
+  .cws b { display:block; font-size:21px; line-height:1.15; }
+  .btn { display:inline-block; font-weight:700; font-size:17px; padding:14px 22px; border:3px solid var(--ink); background:var(--yellow); color:#111; text-decoration:none; }
+  .btn:hover { background:#ffdc4a; text-decoration:underline; }
   .status-note { color:var(--muted); font-size:15px; margin:12px 0 0; }
   video, .shots img { width:100%; display:block; border:3px solid var(--ink); background:#fff; }
   h2 { font:700 34px/1.15 Futura,"Century Gothic",Manrope,system-ui,sans-serif; margin:88px 0 24px; }
@@ -73,8 +81,11 @@
       <img class="hero-icon" src="media/icon-128.png" alt="">
       <h1>Just Links</h1>
       <p class="lede">Google search, plain again. A free Chrome extension that gives you the links: no AI Overview, no sponsored results, no boxes on boxes.</p>
-      <span class="status" id="get">Coming soon to the Chrome Web Store</span>
-      <p class="status-note">Free. No account. Works on google.com.</p>
+      <div class="cta" id="get">
+        <a class="cws" href="https://chromewebstore.google.com/detail/just-links/phmhjlnejgaogkhffbgcoihefoajbpnh"><img src="media/chrome-web-store.svg" alt=""><span><small>Available in the</small><b>Chrome Web Store</b></span></a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/just-links/phmhjlnejgaogkhffbgcoihefoajbpnh">Add to Chrome</a>
+      </div>
+      <p class="status-note">Free in the Chrome Web Store. No account. Works on google.com.</p>
     </div>
     <video src="media/running-shoes.mp4" poster="media/running-shoes-poster.jpg" autoplay muted loop playsinline aria-label="Side by side: a regular Google search for running shoes, full of sponsored results and an AI Overview, next to the same search with Just Links, showing plain links."></video>
   </section>

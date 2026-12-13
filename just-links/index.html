@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Just Links: Google search, plain again</title>
-<meta name="description" content="Just Links is a free Chrome extension that makes Google search plain again: just the links, with no AI Overview, no sponsored results and no boxes on boxes.">
+<title>Just Links: Turn off Google's AI Overview and sponsored results</title>
+<meta name="description" content="Google search feel broken? Just Links is a free Chrome extension that turns off the AI Overview, hides sponsored results and opens Google's plain Web view (udm=14). Just the links.">
+<link rel="canonical" href="https://absuttondesign.github.io/just-links/">
 <meta property="og:title" content="Just Links: Google search, plain again">
+<meta property="og:url" content="https://absuttondesign.github.io/just-links/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="A free Chrome extension. Same search. Just the links.">
 <meta property="og:image" content="https://absuttondesign.github.io/assets/just-links.png">
 <link rel="icon" type="image/png" href="media/icon-128.png">
@@ -39,6 +43,16 @@
   .cws b { display:block; font-size:21px; line-height:1.15; }
   .btn { display:inline-block; font-weight:700; font-size:17px; padding:14px 22px; border:3px solid var(--ink); background:var(--yellow); color:#111; text-decoration:none; }
   .btn:hover { background:#ffdc4a; text-decoration:underline; }
+  .faq { border:3px solid var(--ink); }
+  .faq details { border-bottom:3px solid var(--ink); background:var(--paper); }
+  .faq details:last-child { border-bottom:0; }
+  .faq summary { cursor:pointer; list-style:none; padding:18px 22px; font-weight:700; font-size:19px; display:flex; justify-content:space-between; gap:16px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-size:24px; line-height:1; color:var(--blue); }
+  .faq details[open] summary::after { content:"\2013"; }
+  .faq details[open] summary { background:var(--soft); }
+  .faq p { margin:0; padding:4px 22px 20px; background:var(--soft); }
+  .faq code { font-size:15px; background:var(--paper); border:1px solid var(--line); padding:1px 5px; }
   .status-note { color:var(--muted); font-size:15px; margin:12px 0 0; }
   video, .shots img { width:100%; display:block; border:3px solid var(--ink); background:#fff; }
   h2 { font:700 34px/1.15 Futura,"Century Gothic",Manrope,system-ui,sans-serif; margin:88px 0 24px; }
@@ -64,6 +78,7 @@
   }
   @media (max-width: 480px) { .steps { grid-template-columns:1fr; } .steps li { border-right:0; border-bottom:3px solid var(--ink); } .steps li:last-child { border-bottom:0; } }
 </style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Just Links", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "description": "A free Chrome extension that turns off Google's AI Overview, hides sponsored results and opens Google's plain Web view.", "url": "https://absuttondesign.github.io/just-links/", "downloadUrl": "https://chromewebstore.google.com/detail/just-links/phmhjlnejgaogkhffbgcoihefoajbpnh", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "AB Sutton Design", "url": "https://absutton.com"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Google search feel broken?", "acceptedAnswer": {"@type": "Answer", "text": "Because the links you came for now sit under everything else: an AI Overview, sponsored results, then boxes like People also ask, maps and shopping. On many searches the first real link is a long scroll down. The links are still there. Just Links puts them back on top."}}, {"@type": "Question", "name": "How do I turn off Google's AI Overview?", "acceptedAnswer": {"@type": "Answer", "text": "Google doesn't offer a setting to switch it off. What it does offer is a plain \"Web\" view, tucked behind the More menu, that shows only links. Just Links opens every ordinary search in that view, and hides any AI Overview that still appears."}}, {"@type": "Question", "name": "What is udm=14?", "acceptedAnswer": {"@type": "Answer", "text": "It's the part of a Google search address that asks for the Web view: google.com/search?q=your+search&udm=14. You can add it by hand, or set it as your browser's search engine. Just Links does it for you on every ordinary search, and leaves Images, News, Videos and Maps alone."}}, {"@type": "Question", "name": "Is there a Google without ads?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Google. Just Links hides the sponsored results at the top, bottom and side of the page. It doesn't block ads on other sites; it only tidies Google's results page."}}, {"@type": "Question", "name": "Is Just Links free? What does it collect?", "acceptedAnswer": {"@type": "Answer", "text": "Free, with no account. It runs only on Google search pages, keeps your four switches in Chrome's own storage, and sends nothing anywhere."}}]}]</script>
 </head>
 <body>
 <div class="mondrian" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
@@ -105,6 +120,15 @@
     <figure><img src="media/3-boxes-and-maps.jpg" alt="Best coffee near me: on the left filters, a map and places; on the right, plain links." loading="lazy"><figcaption>Filters, maps and places, or the links. (Want the map? Use Google's Maps tab.)</figcaption></figure>
     <figure><img src="media/4-your-site-on-top.jpg" alt="Carrierfile ai: on the left an AI summary above carrierfile.ai; on the right, carrierfile.ai is the first link." loading="lazy"><figcaption>Search your own site: it was first all along.</figcaption></figure>
     <figure><img src="media/5-popup.jpg" alt="The Just Links popup with four switches: Plain links view, Hide sponsored results, Hide AI Overview, Hide extra boxes." loading="lazy"><figcaption>Four switches. That's the whole thing.</figcaption></figure>
+  </div>
+
+  <h2 id="questions">Why Google feels broken, and the fix</h2>
+  <div class="faq">
+    <details><summary>Why does Google search feel broken?</summary><p>Because the links you came for now sit under everything else: an AI Overview, sponsored results, then boxes like People also ask, maps and shopping. On many searches the first real link is a long scroll down. The links are still there. Just Links puts them back on top.</p></details>
+    <details><summary>How do I turn off Google's AI Overview?</summary><p>Google doesn't offer a setting to switch it off. What it does offer is a plain "Web" view, tucked behind the More menu, that shows only links. Just Links opens every ordinary search in that view, and hides any AI Overview that still appears.</p></details>
+    <details><summary>What is udm=14?</summary><p>It's the part of a Google search address that asks for the Web view: <code>google.com/search?q=your+search&amp;udm=14</code>. You can add it by hand, or set it as your browser's search engine. Just Links does it for you on every ordinary search, and leaves Images, News, Videos and Maps alone.</p></details>
+    <details><summary>Is there a Google without ads?</summary><p>Not from Google. Just Links hides the sponsored results at the top, bottom and side of the page. It doesn't block ads on other sites; it only tidies Google's results page.</p></details>
+    <details><summary>Is Just Links free? What does it collect?</summary><p>Free, with no account. It runs only on Google search pages, keeps your four switches in Chrome's own storage, and sends nothing anywhere.</p></details>
   </div>
 
   <div class="two">

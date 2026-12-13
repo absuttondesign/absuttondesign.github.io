@@ -79,6 +79,21 @@
   @media (max-width: 480px) { .steps { grid-template-columns:1fr; } .steps li { border-right:0; border-bottom:3px solid var(--ink); } .steps li:last-child { border-bottom:0; } }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Just Links", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "description": "A free Chrome extension that turns off Google's AI Overview, hides sponsored results and opens Google's plain Web view.", "url": "https://absuttondesign.github.io/just-links/", "downloadUrl": "https://chromewebstore.google.com/detail/just-links/phmhjlnejgaogkhffbgcoihefoajbpnh", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "AB Sutton Design", "url": "https://absutton.com"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Google search feel broken?", "acceptedAnswer": {"@type": "Answer", "text": "Because the links you came for now sit under everything else: an AI Overview, sponsored results, then boxes like People also ask, maps and shopping. On many searches the first real link is a long scroll down. The links are still there. Just Links puts them back on top."}}, {"@type": "Question", "name": "How do I turn off Google's AI Overview?", "acceptedAnswer": {"@type": "Answer", "text": "Google doesn't offer a setting to switch it off. What it does offer is a plain \"Web\" view, tucked behind the More menu, that shows only links. Just Links opens every ordinary search in that view, and hides any AI Overview that still appears."}}, {"@type": "Question", "name": "What is udm=14?", "acceptedAnswer": {"@type": "Answer", "text": "It's the part of a Google search address that asks for the Web view: google.com/search?q=your+search&udm=14. You can add it by hand, or set it as your browser's search engine. Just Links does it for you on every ordinary search, and leaves Images, News, Videos and Maps alone."}}, {"@type": "Question", "name": "Is there a Google without ads?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Google. Just Links hides the sponsored results at the top, bottom and side of the page. It doesn't block ads on other sites; it only tidies Google's results page."}}, {"@type": "Question", "name": "Is Just Links free? What does it collect?", "acceptedAnswer": {"@type": "Answer", "text": "Free, with no account. It runs only on Google search pages, keeps your four switches in Chrome's own storage, and sends nothing anywhere."}}]}]</script>
+<style>
+  /* Tools dropdown (Anna 12/13): same on the tools page, Just Links and Stackyard. */
+  .tools-menu { position:relative; }
+  .tools-btn { background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+  .tools-btn::after { content:""; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform .15s ease; }
+  .tools-menu.cur .tools-btn { text-decoration:underline; text-underline-offset:6px; }
+  .tools-list { display:none; position:absolute; right:-14px; top:100%; padding-top:12px; z-index:50; min-width:220px; }
+  .tools-list > div { background:var(--card, var(--paper)); border:1px solid var(--line); border-radius:10px; padding:8px; box-shadow:0 14px 34px rgba(0,0,0,.14); }
+  .tools-menu:hover .tools-list, .tools-menu:focus-within .tools-list, .tools-menu.open .tools-list { display:block; }
+  .tools-menu:hover .tools-btn::after, .tools-menu.open .tools-btn::after { transform:translateY(1px) rotate(225deg); }
+  nav .tools-menu .tools-list a { display:block; padding:9px 12px; border-radius:7px; color:var(--ink); text-decoration:none; font-size:16px; white-space:nowrap; }
+  nav .tools-menu .tools-list a:hover, nav .tools-menu .tools-list a:focus-visible { background:var(--line); text-decoration:none; }
+  nav .tools-menu .tools-list a[aria-current] { font-weight:700; }
+  nav .tools-menu .tools-list a.all { margin-top:6px; border-top:1px solid var(--line); border-radius:0 0 7px 7px; color:var(--muted, var(--ink)); font-size:15px; }
+</style>
 </head>
 <body>
 <div class="mondrian" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
@@ -87,7 +102,7 @@
   <nav>
     <a href="https://thecarrierfile.substack.com">The Carrierfile</a>
     <a href="https://absutton.com">AB Sutton Design</a>
-    <a href="../">Tools</a>
+    <div class="tools-menu cur"><button class="tools-btn" type="button" aria-expanded="false" aria-haspopup="true">Tools</button><div class="tools-list"><div><a href="https://carrierfile.ai">Carrierfile</a><a href="https://carrierfile.ai/gym/">The AI Gym</a><a href="https://absuttondesign.github.io/stackyard/">Stackyard</a><a href="https://absuttondesign.github.io/just-links/" aria-current="page">Just Links</a><a href="https://absuttondesign.github.io/ai-everywhere-review-kit/">Book Review</a><a class="all" href="https://absuttondesign.github.io/">All tools &rarr;</a></div></div></div>
   </nav>
 </header>
 <main>
@@ -145,5 +160,11 @@
   </div>
 </main>
 <footer>Made by <a href="https://absutton.com">AB Sutton Design</a> · <a href="../">More tools</a> · <a href="https://thecarrierfile.substack.com">The Carrierfile</a> on Substack</footer>
+<script>
+document.querySelectorAll('.tools-menu').forEach(m=>{const b=m.querySelector('.tools-btn');
+b.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});});
+</script>
 </body>
 </html>
